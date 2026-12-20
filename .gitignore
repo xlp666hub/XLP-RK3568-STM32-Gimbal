@@ -1,0 +1,5 @@
+# Vendor SDK
+/sdk/
+
+# Generated system images
+/images/
