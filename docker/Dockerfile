@@ -1,5 +1,6 @@
 #RK3568 LubanCat SDK build environment
 FROM ubuntu:22.04
+ARG DEBIAN_FRONTEND=noninteractive
 
 WORKDIR /workspace
 
@@ -32,4 +33,42 @@ RUN apt-get update && apt-get install -y \
     liblz4-tool \
     python-is-python3 \
     python3-pyelftools \
+    && rm -rf /var/lib/apt/lists/*
+
+# Debian 12 rootfs build tools
+COPY sdk/debian12/ubuntu-build-service/packages/*.deb /tmp/debian-tools/
+
+RUN dpkg -i /tmp/debian-tools/*.deb \
+    && rm -rf /tmp/debian-tools
+
+# ARM64 rootfs build support
+RUN apt-get update && apt-get install -y \
+    qemu-user-static \
+    binfmt-support \
+    sudo \
+    fakeroot \
+    cpio \
+    rsync \
+    && rm -rf /var/lib/apt/lists/*
+
+# Additional Rockchip SDK build dependencies
+RUN apt-get update && apt-get install -y \
+    openssh-client \
+    expect \
+    tcl-expect-dev \
+    patchelf \
+    chrpath \
+    texinfo \
+    diffstat \
+    gcc-multilib \
+    g++-multilib \
+    unzip \
+    libgucharmap-2-90-dev \
+    bzip2 \
+    expat \
+    gpgv2 \
+    cpp-aarch64-linux-gnu \
+    python3-pip \
+    python2 \
+    dpkg-dev \
     && rm -rf /var/lib/apt/lists/*

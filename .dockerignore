@@ -1,0 +1,5 @@
+# Ignore everything by default
+**
+
+# Include Debian rootfs build packages
+!sdk/debian12/ubuntu-build-service/packages/*.deb
