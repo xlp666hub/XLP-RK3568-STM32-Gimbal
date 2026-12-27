@@ -71,4 +71,25 @@ RUN apt-get update && apt-get install -y \
     python3-pip \
     python2 \
     dpkg-dev \
+    kmod \
     && rm -rf /var/lib/apt/lists/*
+
+# Create development user
+ARG USERNAME=developer
+ARG USER_UID=1000
+ARG USER_GID=1000
+
+RUN groupadd --gid ${USER_GID} ${USERNAME} \
+    && useradd --uid ${USER_UID} \
+               --gid ${USER_GID} \
+               --create-home \
+               --shell /bin/bash \
+               ${USERNAME}
+
+# Allow passwordless sudo for SDK building
+RUN echo "${USERNAME} ALL=(root) NOPASSWD: ALL" \
+    > /etc/sudoers.d/sdk-developer \
+    && chmod 0440 /etc/sudoers.d/sdk-developer \
+    && visudo -cf /etc/sudoers.d/sdk-developer
+
+USER ${USERNAME}
